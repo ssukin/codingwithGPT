@@ -4,7 +4,15 @@ A museum discovery and personal ranking app for Smithsonian museums in Washingto
 
 ## Try the app
 
-Open `index.html` in a web browser. Search and filter the directory, save museums to **Want to visit**, log visits, then compare and reorder your personal ranking. Each comparison asks you to choose; if two visits feel equal, pick either and adjust with the arrows.
+Open the [live app](https://ssukin.github.io/codingwithGPT/) in a private window to start with an empty notebook. For a local demo, open `index.html` in a browser.
+
+1. On **Discover**, choose **Animals**. The Zoo and Natural History should be the only results. Reset to **Any category** and search for **American History**.
+2. Save **American History** using its heart button. Reload, then choose **Want to visit** in the status filter to see that the saved museum is still there.
+3. Choose **Log visit** on that card. Select the sample friend **Sam** and save. In **Ranking**, expand the museum's visit history to see **Went with Sam**. Use **Edit note** to save a correction.
+4. Return to **Discover**, clear any active filters and search, and log **Natural History**. Pick it in the comparison to place it first. On **Ranking**, move **American History** up, reload, and return to **Ranking** to confirm the new order.
+5. Open **My profile** and choose **Download activity log** to export the session's recorded actions.
+
+For the charter's observable evaluation criteria, the facilitator records task attempts, correct outcomes, and whether the visitor completed each task unassisted. The activity log confirms actions such as saving, logging a visit, and moving a rank. The facilitator observes filter accuracy and whether saved items and rankings are retrieved after reload.
 
 Your profile, saved list, visits, notes, and ranking are stored in this browser on this device. They do not sync to other devices. Clearing this browser's site data will erase them.
 
@@ -34,8 +42,7 @@ The rules files have no DOM or storage code, so `tests/rules.test.cjs` tests the
 `npm ci && npm test` runs the unit tests (`tests/rules.test.cjs`, `tests/visit-model.test.cjs`), an integration test
 (`tests/visit-browser.test.cjs`, stored visits) and system tests in headless Chrome (visit tagging with a failed save,
 and ranking with reorder and reload). GitHub Actions (`.github/workflows/pages.yml`) runs them on every push and pull
-request. On `main`, a passing run publishes `index.html` and `assets/` to GitHub Pages, once Pages is enabled and the
-repository variable `PAGES_ENABLED` is `true`.
+request. See the [passing story tests](https://github.com/ssukin/codingwithGPT/actions/runs/45671413050) and the [separate branch-based Pages deployment](https://github.com/ssukin/codingwithGPT/actions/runs/45671752377) for the audited release.
 
 ## Pilot activity log
 
@@ -48,11 +55,11 @@ facilitator downloads them from Profile → Download activity log. They also pri
 ## Other files in this repo
 
 `index.html` is the Museum Rankings app. `magic-8-ball.html`, `preview.html`, `test.txt` and `sarah_firstclass` are
-earlier Coding with GPT class exercises kept for the record. They are not part of the product and are not published.
+earlier Coding with GPT class exercises kept for the record. The Museum Rankings app starts at `index.html`.
 
 ## Publishing
 
-In the repository's **Settings → Pages**, choose **GitHub Actions** as the source, then add the repository variable `PAGES_ENABLED` = `true` (Settings → Secrets and variables → Actions → Variables). Commits to `main` that pass the tests will then publish the site. The public URL will be `https://ssukin.github.io/codingwithGPT/` once the Pages deployment is enabled.
+The audited release was published directly from `main` by GitHub Pages. To activate the test gate, set the repository variable `PAGES_ENABLED` to `true` in **Settings → Secrets and variables → Actions → Variables**, then select **GitHub Actions** in **Settings → Pages**. The workflow's `publish` job waits for `story-tests` to pass and publishes only `index.html` and `assets/`.
 
 ## Pilot directory
 

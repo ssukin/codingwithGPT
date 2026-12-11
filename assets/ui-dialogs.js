@@ -117,6 +117,10 @@
     return true;
   }
 
+  function placementMessage(museumId, position) {
+    return `${MR.byId.get(museumId).shortName} is #${position} in your ranking.`;
+  }
+
   MR.beginInsert = (museumId) => {
     MR.ui.comparison = { mode: "insert", queue: [museumId], candidate: null, search: null };
     MR.nextComparison();
@@ -145,19 +149,20 @@
     MR.nextComparison();
   };
 
-  MR.nextComparison = () => {
+  MR.nextComparison = (message = "Your ranking is up to date.") => {
     const session = MR.ui.comparison;
     if (!session) return;
     if (session.mode !== "insert") { showPair(session.first, session.second, session.mode); return; }
     if (!session.candidate) {
       session.candidate = session.queue.shift();
-      if (!session.candidate) { endComparison("Your ranking is up to date."); return; }
+      if (!session.candidate) { endComparison(message); return; }
       session.search = R.startSearch(MR.state.ranking);
     }
     if (R.isPlaced(session.search)) {
       if (!commitRanking(R.insertAt(MR.state.ranking, session.candidate, session.search.low), session.candidate)) return;
+      const placement = placementMessage(session.candidate, session.search.low + 1);
       session.candidate = null;
-      MR.nextComparison();
+      MR.nextComparison(placement);
       return;
     }
     showPair(session.candidate, MR.state.ranking[R.opponentIndex(session.search)], "insert");
@@ -173,9 +178,10 @@
     if (session.mode === "seed") {
       if (!commitRanking(R.seed(session.first, session.second, winnerId), winnerId)) return;
       Object.assign(session, { mode: "insert", candidate: null, search: null });
-    } else {
-      session.search = R.narrow(session.search, winnerId === session.candidate);
+      MR.nextComparison(placementMessage(winnerId, 1));
+      return;
     }
+    session.search = R.narrow(session.search, winnerId === session.candidate);
     MR.nextComparison();
   };
 
