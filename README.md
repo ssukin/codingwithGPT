@@ -7,9 +7,9 @@ A museum discovery and personal ranking app for Smithsonian museums in Washingto
 Open the [live app](https://ssukin.github.io/codingwithGPT/) in a private window to start with an empty notebook. For a local demo, open `index.html` in a browser.
 
 1. On **Discover**, choose **Animals**. The Zoo and Natural History should be the only results. Reset to **Any category** and search for **American History**.
-2. Save **American History** using its heart button. Reload, then choose **Want to visit** in the status filter to see that the saved museum is still there.
+2. Save **American History** using the **Want to visit** button. Reload, then choose **Want to visit** in the status filter to see that the saved museum is still there.
 3. Choose **Log visit** on that card. Select the sample friend **Sam** and save. In **Ranking**, expand the museum's visit history to see **Went with Sam**. Use **Edit note** to save a correction.
-4. Return to **Discover**, clear any active filters and search, and log **Natural History**. Pick it in the comparison to place it first. On **Ranking**, move **American History** up, reload, and return to **Ranking** to confirm the new order.
+4. Return to **Discover**, clear any active filters and search, and log **Natural History**. Pick it in the comparison and look for the confirmation that it landed at #1. On **Ranking**, move **American History** up, reload, and return to **Ranking** to confirm the new order.
 5. Open **My profile** and choose **Download activity log** to export the session's recorded actions.
 
 For the charter's observable evaluation criteria, the facilitator records task attempts, correct outcomes, and whether the visitor completed each task unassisted. The activity log confirms actions such as saving, logging a visit, and moving a rank. The facilitator observes filter accuracy and whether saved items and rankings are retrieved after reload.
@@ -42,7 +42,7 @@ The rules files have no DOM or storage code, so `tests/rules.test.cjs` tests the
 `npm ci && npm test` runs the unit tests (`tests/rules.test.cjs`, `tests/visit-model.test.cjs`), an integration test
 (`tests/visit-browser.test.cjs`, stored visits) and system tests in headless Chrome (visit tagging with a failed save,
 and ranking with reorder and reload). GitHub Actions (`.github/workflows/pages.yml`) runs them on every push and pull
-request. See the [passing story tests](https://github.com/ssukin/codingwithGPT/actions/runs/45671413050) and the [separate branch-based Pages deployment](https://github.com/ssukin/codingwithGPT/actions/runs/45671752377) for the audited release.
+request. The [verified December 11 release](https://github.com/ssukin/codingwithGPT/actions/runs/48827678704) shows `story-tests` and `publish` passing in the same run on `main`.
 
 ## Pilot activity log
 
@@ -59,7 +59,7 @@ earlier Coding with GPT class exercises kept for the record. The Museum Rankings
 
 ## Publishing
 
-The audited release was published directly from `main` by GitHub Pages. To activate the test gate, set the repository variable `PAGES_ENABLED` to `true` in **Settings → Secrets and variables → Actions → Variables**, then select **GitHub Actions** in **Settings → Pages**. The workflow's `publish` job waits for `story-tests` to pass and publishes only `index.html` and `assets/`.
+GitHub Pages uses **GitHub Actions** as its publishing source, with the repository variable `PAGES_ENABLED` set to `true`. On `main`, the `publish` job waits for `story-tests` to pass and publishes only `index.html` and `assets/`.
 
 ## Pilot directory
 
