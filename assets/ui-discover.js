@@ -17,7 +17,9 @@
     const statusControl = visits
       ? `<span class="visited-badge"><span aria-hidden="true">✓</span> Visited</span>`
       : `<button class="save-toggle" type="button" data-action="toggle-save" data-id="${museum.id}"
-          aria-label="${saveLabel}" aria-pressed="${saved}">${saved ? "♥" : "♡"}</button>`;
+          aria-label="${saveLabel}" aria-pressed="${saved}">
+          <span class="save-heart" aria-hidden="true">${saved ? "♥" : "♡"}</span> Want to visit
+        </button>`;
     return `<div class="card-art ${museum.photo ? "has-photo" : ""}">${art}${statusControl}</div>`;
   }
 
