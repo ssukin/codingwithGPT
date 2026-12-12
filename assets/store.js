@@ -2,13 +2,13 @@
 // Relationships (has-a, by ID): a notebook has many saved IDs, many visits and one ordered ranking;
 // each visit belongs to one museum and has zero or more companion IDs; each ranking entry is one museum.
 // Data rules: a visit needs a known museum; a visited museum leaves the wishlist; unknown IDs are dropped on load.
-// A notebook is { displayName, wishlist: [museumId], visits: [{ id, museumId, visitedOn, note, companionIds }], ranking: [museumId] }.
+// A notebook is { displayName, bio, wishlist: [museumId], visits: [{ id, museumId, visitedOn, note, companionIds }], ranking: [museumId] }.
 (function (root) {
   "use strict";
 
   const STORAGE_KEY = "museum-rankings-v1";
   const FRIENDS_STORAGE_KEY = "museum-rankings-demo-friends";
-  const EMPTY = Object.freeze({ displayName: "", wishlist: [], visits: [], ranking: [] });
+  const EMPTY = Object.freeze({ displayName: "", bio: "", wishlist: [], visits: [], ranking: [] });
 
   // Older visits stored a single `companionId`; newer ones store `companionIds`.
   function normalizeCompanionIds(visit) {
@@ -28,6 +28,7 @@
         : [];
       return {
         displayName: typeof parsed.displayName === "string" ? parsed.displayName : "",
+        bio: typeof parsed.bio === "string" ? parsed.bio.slice(0, 249) : "",
         wishlist: Array.isArray(parsed.wishlist)
           ? parsed.wishlist.filter((id) => knownMuseum(id) && !visits.some((visit) => visit.museumId === id))
           : [],

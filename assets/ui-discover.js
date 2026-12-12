@@ -91,23 +91,29 @@
 
   // Profile: display name, privacy, the pilot activity log a facilitator exports after a session, and clear data.
   MR.renderProfile = () => {
+    const name = MR.state.displayName.trim();
     const counts = MR.events.summary();
     const total = Object.values(counts).reduce((sum, n) => sum + n, 0);
     const lines = Object.entries(counts).map(([name, n]) => `<li><code>${esc(name)}</code> ${n}</li>`).join("");
     return `<section class="profile-page">
-      <h2>Sample Name Profile</h2>
+      <h2>${name ? `Welcome to your profile, ${esc(name)}` : "Welcome to your profile"}</h2>
       <p>This first version does not use accounts. Your information is stored in this browser on this device. It will not follow you to another browser or sync with friends.</p>
       <form class="profile-form" id="profile-form">
         <label class="field">What should we call you?<input name="displayName" type="text" maxlength="40"
           value="${esc(MR.state.displayName)}" placeholder="Your name or nickname" autocomplete="nickname"></label>
+        <label class="field profile-bio-field">About you (optional)<textarea class="profile-bio" name="bio" maxlength="${MR.PROFILE_BIO_LIMIT}"
+          rows="4" placeholder="Write a short bio" aria-describedby="profile-bio-hint">${esc(MR.state.bio)}</textarea>
+          <small class="profile-bio-hint" id="profile-bio-hint">Optional · up to ${MR.PROFILE_BIO_LIMIT} characters.</small>
+        </label>
         <button class="button" type="submit">Save profile</button>
       </form>
-      <p class="privacy-copy"><strong>About your data</strong><br>For now, your list and notes remain in this browser's storage. Clearing browser data will erase them. Sign-in and cross-device sync can be added later.</p>
-      <div class="pilot-log">
-        <p class="privacy-copy"><strong>Pilot activity log</strong><br>For test sessions: ${MR.plural(total, "event")} recorded in this browser (event names, times and museum IDs only; no notes or names).</p>
-        ${lines ? `<ul class="pilot-log-counts">${lines}</ul>` : ""}
+      <p class="privacy-copy"><strong>About your data</strong><br>Your profile, bio, list and notes remain in this browser's storage. Clearing browser data will erase them. Sign-in and cross-device sync can be added later.</p>
+      <section class="pilot-log" aria-labelledby="pilot-log-title">
+        <h3 id="pilot-log-title">Activity log</h3>
+        <p class="pilot-log-summary">For test sessions: ${MR.plural(total, "event")} recorded in this browser (event names, times and museum IDs only; no notes or names).</p>
+        ${lines ? `<div class="pilot-log-scroll" tabindex="0" aria-label="Activity log details"><ul class="pilot-log-counts">${lines}</ul></div>` : `<p class="pilot-log-empty">No activity recorded yet.</p>`}
         <button class="button secondary small" type="button" data-action="export-events" ${total ? "" : "disabled"}>Download activity log</button>
-      </div>
+      </section>
       <div class="profile-actions">
         <button class="button danger small" type="button" data-action="clear-data">Clear my saved data</button>
       </div>
