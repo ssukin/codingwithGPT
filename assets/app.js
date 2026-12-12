@@ -200,8 +200,10 @@
   }
 
   function saveProfile(form) {
-    const displayName = String(new FormData(form).get("displayName") || "").trim();
-    if (MR.commit({ ...MR.state, displayName })) MR.showToast("Your profile was saved in this browser.");
+    const data = new FormData(form);
+    const displayName = String(data.get("displayName") || "").trim();
+    const bio = String(data.get("bio") || "").trim().slice(0, MR.PROFILE_BIO_LIMIT);
+    if (MR.commit({ ...MR.state, displayName, bio })) MR.showToast("Your profile was saved in this browser.");
     MR.renderView();
   }
 

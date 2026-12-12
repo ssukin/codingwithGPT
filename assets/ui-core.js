@@ -19,6 +19,7 @@
     museums, byId, friends, suggestedFriends: sample.suggested,
     events: window.museumEvents,
     VISIT_NOTE_LIMIT: 500,
+    PROFILE_BIO_LIMIT: 249,
     today: new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10),
     // The notebook (Model) and the transient UI state; only `state` is ever saved.
     state: store.loadNotebook(localStorage, (id) => byId.has(id)),
